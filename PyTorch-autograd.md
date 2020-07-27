@@ -1,2 +1,10 @@
-Backward Function函数签名在 [derivatives.yaml](https://github.com/pytorch/pytorch/blob/master/tools/autograd/derivatives.yaml)中定义，Backward Function Class由[gen_autograd_functions.py](https://github.com/pytorch/pytorch/blob/master/tools/autograd/gen_autograd_functions.py)编译产生。
+Backward Function 函数签名在 [derivatives.yaml](https://github.com/pytorch/pytorch/blob/master/tools/autograd/derivatives.yaml)中定义，Backward Function Class 由 [gen_autograd_functions.py](https://github.com/pytorch/pytorch/blob/master/tools/autograd/gen_autograd_functions.py)编译产生。
 
+Backward Function Class继承自 [Node](https://github.com/pytorch/pytorch/blob/master/torch/csrc/autograd/function.h#L88)，有一个方法 
+ [release_variables](https://github.com/pytorch/pytorch/blob/master/torch/csrc/autograd/function.h#L308)用来释放资源。
+
+Engine 负责执行 Backward Function，在 [evaluate_function](https://github.com/pytorch/pytorch/blob/master/torch/csrc/autograd/engine.cpp#L727) 方法中调用 release_variables 方法
+
+release_variables 方法内部会调用 [reset_data](https://github.com/pytorch/pytorch/blob/master/torch/csrc/autograd/saved_variable.h#L32) 方法。
+
+reset_data 最终会调用 intrusive_ptr 的 [_reset](https://github.com/pytorch/pytorch/blob/master/c10/util/intrusive_ptr.h#L194) 方法，会使引用计数减一。
