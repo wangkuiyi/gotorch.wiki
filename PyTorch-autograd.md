@@ -7,4 +7,4 @@ Engine 负责执行 Backward Function，在 [evaluate_function](https://github.c
 
 一个 Variable 中包含一个 `at::Tensor`， `at::Tensor` 中包含一个 intrusive_ptr（性能更好的 shared_ptr） 的 TensorImpl。
 
-release_variables 方法内部会调用[reset_data](https://github.com/pytorch/pytorch/blob/master/torch/csrc/autograd/saved_variable.h#L32) 方法，reset_data 最终调用 intrusive_ptr 的 [_reset](https://github.com/pytorch/pytorch/blob/master/c10/util/intrusive_ptr.h#L194) 方法，会使引用计数减一。
+release_variables 方法内部会调用 [reset_data](https://github.com/pytorch/pytorch/blob/master/torch/csrc/autograd/saved_variable.h#L32) 方法，reset_data 最终调用 intrusive_ptr 的 [_reset](https://github.com/pytorch/pytorch/blob/master/c10/util/intrusive_ptr.h#L194) 方法，会使引用计数减一。
