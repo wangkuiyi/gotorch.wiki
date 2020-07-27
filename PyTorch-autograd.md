@@ -1,3 +1,5 @@
+Forward 计算完成后，会产生一系列的 Backward Function。每个 Backward Function 包含一个反向计算函数。
+
 Backward Function 函数签名在 [derivatives.yaml](https://github.com/pytorch/pytorch/blob/master/tools/autograd/derivatives.yaml) 中定义，Backward Function Class 由 [gen_autograd_functions.py](https://github.com/pytorch/pytorch/blob/master/tools/autograd/gen_autograd_functions.py) 编译产生。
 
 Backward Function Class继承自 [Node](https://github.com/pytorch/pytorch/blob/master/torch/csrc/autograd/function.h#L88)，有一个方法 
