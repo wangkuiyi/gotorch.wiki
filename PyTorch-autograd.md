@@ -15,7 +15,7 @@ release_variables 方法内部会调用 [reset_data](https://github.com/pytorch/
 
 ## libtorch C++
 
-动态图的意思是每次 forward 计算都会创建一个新图。在 forward 中，会把计算中间结果放在 saved variable中（tape 的思路），并且产生对应的 一组 backward function。
+动态图的意思是每次 forward 计算都会创建一个新图。在 forward 中，会把计算中间结果放在 saved variable中（tape 的思路），并且产生对应的一组 backward function。
 在 backward 中，会逐个执行 backward function。同时每执行完一个 backward function，就会调用 release_variables 方法，把该 backward function 引用的中间结果给释放掉。
 
 libtorch中，C++ 在做 forward 的时候，因为在 tape 中做记录，引用计数 +1； C++ 在做 backward 的时候，每调用一个 backward function，因为调用了release_variable 方法，引用计数 -1。可以做到一边 backward，一边尽早释放资源。
